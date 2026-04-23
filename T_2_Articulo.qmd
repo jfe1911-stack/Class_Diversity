@@ -1,0 +1,49 @@
+---
+title: "Genetic and morphological diversity in populations of Annona senegalensis Pers. occurring in Western (Benin) and Southern (Mozambique) Africa."
+Referencias: https://doi.org/10.7717/peerj.15767
+Curso: Diversidad Genetica
+Estudiante: Jorge F. Chavez Rivera
+---
+
+```{r}
+#Activar libreria
+library(readxl)
+library(tidyverse)
+library(FactoMineR)
+library(factoextra)
+library(cowplot)
+library(knitr)
+```
+
+```{r}
+
+```
+
+```{r}
+# Limpieza de datos
+dclean <- feno %>% 
+  mutate(across(Dbh:ncol(.), ~ as.numeric(.))) %>%
+  drop_na(Dbh:ncol(.)) # Verifica que no existan vacios
+
+```
+
+```{r}
+# Creacion de PCA
+
+datos_pca <- dclean %>% 
+  dplyr::select(1:3, Dbh:ncol(.)) #Selecciona las Variables cuanti y cuali
+
+mv <- PCA(X = datos_pca, 
+          scale.unit = T, 
+          quali.sup = 1:3, 
+          graph = F)
+ind <- plot.PCA(mv, choices = "ind", habillage = 3, label = "none")
+var <- plot.PCA(mv, choix = "var", cex = 0.8, shadowtext = TRUE)
+
+list(var, ind) %>% 
+  plot_grid(plotlist = ., ncol = 2, labels = "auto")#Unificar los dos graficos de variables e individuos
+
+
+```
+
+![](images/Rplot.png)
